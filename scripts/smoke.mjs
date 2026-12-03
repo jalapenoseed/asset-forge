@@ -1,0 +1,12 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {spawn} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {loadRuntime} from './runtime.mjs';
+import {inspectGLB,qualityTarget} from './quality.mjs';
+const c=await loadRuntime();if(!c.blender)throw Error('Blender not found; run npm run doctor');
+const folder=path.join(c.dataRoot,'diagnostics','smoke-'+randomUUID());await fs.mkdir(folder,{recursive:true});
+const script=path.join(folder,'build.py'),glb=path.join(folder,'smoke-cube.glb'),blend=path.join(folder,'smoke-cube.blend');
+await fs.writeFile(script,`import bpy\nbpy.ops.wm.read_factory_settings(use_empty=True)\nbpy.ops.mesh.primitive_cube_add(size=1,location=(0,0,0.5))\nmat=bpy.data.materials.new('Smoke material')\nmat.diffuse_color=(0.15,0.45,0.65,1)\nmat.use_nodes=True\nimg=bpy.data.images.new('Smoke checker',width=8,height=8)\nimg.pixels=[v for y in range(8) for x in range(8) for v in ((0.15,0.45,0.65,1) if (x//2+y//2)%2 else (0.7,0.7,0.7,1))]\nimg.pack()\nnode=mat.node_tree.nodes.new('ShaderNodeTexImage')\nnode.image=img\nmat.node_tree.links.new(node.outputs['Color'],mat.node_tree.nodes.get('Principled BSDF').inputs['Base Color'])\nbpy.context.object.data.materials.append(mat)\nbpy.ops.wm.save_as_mainfile(filepath=${JSON.stringify(blend)})\nbpy.ops.export_scene.gltf(filepath=${JSON.stringify(glb)},export_format='GLB')\n`);
+await new Promise((resolve,reject)=>{const p=spawn(c.blender,['--background','--factory-startup','--python-exit-code','1','--python',script],{stdio:'inherit'});p.on('error',reject);p.on('close',code=>code===0?resolve():reject(Error('Blender exited '+code)));});
+const report=inspectGLB(await fs.readFile(glb),qualityTarget());await fs.writeFile(path.join(folder,'report.json'),JSON.stringify(report,null,2));if(!report.passed)throw Error(report.errors.join('; '));console.log('PASS: Blender exported a valid cube. '+folder);

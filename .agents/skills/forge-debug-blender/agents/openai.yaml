@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Debug Blender"
+  short_description: "Use the existing Asset Forge production workflow"
+  default_prompt: "Use $forge-debug-blender for this Asset Forge request."

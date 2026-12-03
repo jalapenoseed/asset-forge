@@ -1,0 +1,3 @@
+# continuous-learning
+
+Run npm run harness -- learning. Candidates derive from exact existing recipe steps and pinned resource versions. Technical use alone does not grant visual approval. Promotion requires three distinct technically validated, visually approved jobs and an explicit human/maintainer procedure review. Use the CLI promote command with candidate ID, reviewer and note; this writes an immutable data receipt. Revalidate current resource approvals before reuse. Do not install generated executable code or rewrite skills automatically. Propose any new executable skill as a Git-reviewed change with tests.

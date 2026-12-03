@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Build Environment"
+  short_description: "Use the existing Asset Forge production workflow"
+  default_prompt: "Use $forge-build-environment for this Asset Forge request."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Validate Export"
+  short_description: "Use the existing Asset Forge production workflow"
+  default_prompt: "Use $forge-validate-export for this Asset Forge request."

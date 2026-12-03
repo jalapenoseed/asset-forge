@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Create Foliage Pack"
+  short_description: "Use the existing Asset Forge production workflow"
+  default_prompt: "Use $forge-create-foliage-pack for this Asset Forge request."

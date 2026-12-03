@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Find Materials"
+  short_description: "Use the existing Asset Forge production workflow"
+  default_prompt: "Use $forge-find-materials for this Asset Forge request."

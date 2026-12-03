@@ -1,0 +1,37 @@
+:root{font-family:Inter,Segoe UI,system-ui;background:#090b0e;color:#eef2f7}
+*{box-sizing:border-box}body{margin:0;background:#090b0e}button,input,textarea{font:inherit}
+.shell{height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:#0d1015}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #272d37;background:#12161c}
+header div{display:flex;flex-direction:column;gap:2px}header small{color:#8f9aaa;font-size:11px}
+#status{font-size:11px;border:1px solid #39414d;border-radius:999px;padding:5px 8px;color:#9be3a7}
+.home{padding:16px;display:grid;gap:12px;align-content:start;background:#0d1015}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:18px;border:1px solid #39414d;background:#171c23;color:#fff;border-radius:14px;text-align:left}
+.mode span{font-size:12px;color:#8f9aaa}
+#viewer{min-height:280px;position:relative}.hidden{display:none!important}#viewer canvas{width:100%;height:100%;display:block;touch-action:none}
+.panel{padding:12px;border-top:1px solid #272d37;background:#12161c}
+.toolbar{display:flex;gap:7px;margin-bottom:8px;flex-wrap:wrap}
+button{border:1px solid #39414d;background:#242a33;color:#fff;border-radius:9px;padding:9px 11px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px}
+textarea,input{min-width:0;background:#090c10;color:#fff;border:1px solid #313946;border-radius:10px;padding:11px}
+#send{background:#eef2f7;color:#0b0e12;font-weight:800;padding-inline:16px}
+.assetInfo{font-size:12px;color:#aeb8c5;margin:4px 0 8px}
+.hint{font-size:11px;color:#788494;margin-top:7px}
+pre{margin:8px 0 0;background:#090c10;border-radius:9px;padding:9px;color:#94a0af;white-space:pre-wrap;max-height:90px;overflow:auto}
+.pickerRow,.searchRow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-bottom:10px}
+.bigAction{width:100%;padding:18px;font-weight:700}
+.results{display:grid;gap:6px;max-height:52vh;overflow:auto}
+.result{text-align:left;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:800px){.shell{max-width:760px;margin:auto;border-left:1px solid #272d37;border-right:1px solid #272d37}#viewer{min-height:520px}.home{grid-template-columns:repeat(3,1fr);padding-top:28px}}
+.shell{height:100dvh;min-height:560px;display:flex;flex-direction:column}
+header{flex-shrink:0}.home{flex:1;overflow:auto}#viewer{flex:1;min-height:180px;overflow:hidden}.panel{flex-shrink:0}
+#workspace{max-height:68vh;overflow:auto}#editPanel,#photoPanel{flex:1;overflow:auto}
+.connection,.history{grid-column:1/-1}.connection{font-size:12px;line-height:1.5;color:#9be3a7;padding:8px 0}.history{display:grid;gap:8px;margin-top:14px}
+#jobs{display:grid;gap:6px}#emptyViewer{position:absolute;inset:0;display:grid;place-items:center;padding:20px;color:#8f9aaa;text-align:center;pointer-events:none}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:#99b8dc}button:focus-visible{outline:2px solid #99b8dc;outline-offset:2px}
+#planPanel{margin-top:16px;border-top:1px solid #39414d;padding-top:12px;font-size:13px;line-height:1.55}#planPanel h2{font-size:19px;margin:0 0 8px}#planPanel h3{font-size:14px;color:#9be3a7;margin:16px 0 6px}#planPanel ul{padding-left:20px}#planPanel li{margin-bottom:6px}#planPanel p{overflow-wrap:anywhere}.palette{display:block;width:100%;border-radius:8px}
+#build{background:#9be3a7;color:#0b0e12;font-weight:800}#downloads{display:flex;gap:10px;flex-wrap:wrap;align-items:center}a{color:#9abff2;font-size:12px}#planPanel>.toolbar{margin-top:18px;position:sticky;bottom:-12px;background:#12161c;padding:10px 0;border-top:1px solid #272d37}
+@media(min-width:800px){#viewer{min-height:220px}.shell{max-width:900px}.home{grid-template-columns:repeat(3,1fr)}}
+
+#downloads a{overflow-wrap:anywhere;max-width:100%}
+
+.batchControls{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0;font-size:12px;color:#aab3c4}.batchControls span{flex:1;min-width:180px}.batchControls button[aria-pressed="true"]{background:#9be3a7;color:#0b0e12;border-color:#9be3a7;font-weight:800}

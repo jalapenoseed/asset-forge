@@ -1,0 +1,32 @@
+{
+  "name": "asset-forge-viewer",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "worker": "node scripts/worker.mjs",
+    "build": "vite build",
+    "start": "node scripts/launch.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "mcp": "node scripts/mcp-server.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "harness": "node scripts/harness/cli.mjs",
+    "harness:audit": "node scripts/harness/cli.mjs audit",
+    "harness:verify": "node scripts/harness/cli.mjs verify"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.5",
+    "three": "^0.180.0",
+    "vite": "^7.1.7"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

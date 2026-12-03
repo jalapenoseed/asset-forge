@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import os from 'node:os';
+import {createScheduler} from '../scripts/scheduler.mjs';
+import {loadRuntime,acquireWorkerLease,authorized} from '../scripts/runtime.mjs';
+import {inspectGLB,qualityTarget} from '../scripts/quality.mjs';
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+test('queue bounds parallel work, deduplicates jobs and cancels waiting work',async()=>{const s=createScheduler({build:1});let release;const gate=new Promise(r=>release=r),done=[];assert.equal(s.enqueue('build','a',async()=>{await gate;done.push('a')}),true);assert.equal(s.enqueue('build','a',async()=>{}),false);s.enqueue('build','b',async()=>done.push('b'));assert.equal(s.cancel('build','b'),true);assert.equal(s.stats().build.active.length,1);release();await pause(20);assert.deepEqual(done,['a']);assert.equal(s.has('a'),false);});
+test('settings are portable, token persists, and duplicate worker cannot acquire storage',async t=>{const root=await fs.mkdtemp(path.join(os.tmpdir(),'forge-runtime-'));t.after(()=>fs.rm(root,{recursive:true,force:true}));await fs.writeFile(path.join(root,'forge.config.json'),JSON.stringify({dataRoot:'data',buildConcurrency:2}));const a=await loadRuntime({root,env:{}}),b=await loadRuntime({root,env:{}});assert.equal(a.dataRoot,path.join(root,'data'));assert.equal(a.token,b.token);assert.equal(a.buildConcurrency,2);assert.equal(authorized({headers:{authorization:'Bearer '+a.token}},a.token),true);assert.equal(authorized({headers:{}},a.token),false);const release=await acquireWorkerLease(a.jobs);await assert.rejects(acquireWorkerLease(a.jobs),/already owns/);await release();const again=await acquireWorkerLease(a.jobs);await again();});
+function glb(doc){let json=Buffer.from(JSON.stringify(doc));json=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,32)]);const b=Buffer.alloc(20+json.length);b.write('glTF');b.writeUInt32LE(2,4);b.writeUInt32LE(b.length,8);b.writeUInt32LE(json.length,12);b.writeUInt32LE(0x4e4f534a,16);json.copy(b,20);return b;}
+test('quality fails malformed exports, absent geometry, triangle overruns and external files',()=>{assert.throws(()=>inspectGLB(Buffer.from('bad'),qualityTarget()),/header/);assert.equal(inspectGLB(glb({asset:{version:'2.0'}}),qualityTarget()).passed,false);const d={asset:{version:'2.0'},accessors:[{count:30}],meshes:[{primitives:[{attributes:{POSITION:0}}]}],images:[{uri:'missing.png'}]};const q=inspectGLB(glb(d),qualityTarget({maxTriangles:2}));assert.equal(q.passed,false);assert.equal(q.triangles,10);assert.equal(q.errors.length,2);assert.throws(()=>qualityTarget({dimensionsMeters:[0,1,1]}),/positive/);});

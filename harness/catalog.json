@@ -1,0 +1,98 @@
+{
+  "schema": "asset-forge-harness-catalog-v1",
+  "version": "0.4.0",
+  "roles": [
+    {
+      "name": "search-first",
+      "description": "Search existing code, tests, resources and recipes before adding dependencies or rebuilding assets.",
+      "path": "harness/roles/search-first.md"
+    },
+    {
+      "name": "planner",
+      "description": "Turn an inspected request into small reversible stages with concrete acceptance checks.",
+      "path": "harness/roles/planner.md"
+    },
+    {
+      "name": "architect",
+      "description": "Review ownership, interfaces, persistence and failure boundaries before structural changes.",
+      "path": "harness/roles/architect.md"
+    },
+    {
+      "name": "code-reviewer",
+      "description": "Independently review the actual diff and test evidence for correctness and regressions.",
+      "path": "harness/roles/code-reviewer.md"
+    },
+    {
+      "name": "build-error-resolver",
+      "description": "Diagnose failed tests, builds or Blender jobs from saved evidence without destructive retries.",
+      "path": "harness/roles/build-error-resolver.md"
+    },
+    {
+      "name": "security-reviewer",
+      "description": "Review generated code, trust boundaries, paths, credentials and downloaded resources.",
+      "path": "harness/roles/security-reviewer.md"
+    },
+    {
+      "name": "verification-loop",
+      "description": "Run bounded verification against the current source and preserve evidence of failures.",
+      "path": "harness/roles/verification-loop.md"
+    },
+    {
+      "name": "performance-reviewer",
+      "description": "Evaluate representative build time, memory, scene and mobile budgets with measured evidence.",
+      "path": "harness/roles/performance-reviewer.md"
+    },
+    {
+      "name": "continuous-learning",
+      "description": "Turn repeated successful Build Recipes into reviewed reusable procedure candidates.",
+      "path": "harness/roles/continuous-learning.md"
+    }
+  ],
+  "workflows": [
+    {
+      "name": "forge-build-asset",
+      "description": "Build or edit an individual Asset Forge model through the existing job pipeline.",
+      "path": ".agents/skills/forge-build-asset/SKILL.md"
+    },
+    {
+      "name": "forge-build-environment",
+      "description": "Build a procedural or planned environment with budgets and reusable resources.",
+      "path": ".agents/skills/forge-build-environment/SKILL.md"
+    },
+    {
+      "name": "forge-real-world-map",
+      "description": "Build a standalone geographic map from a named place or explicit bounds.",
+      "path": ".agents/skills/forge-real-world-map/SKILL.md"
+    },
+    {
+      "name": "forge-find-materials",
+      "description": "Find, verify and reuse materials before downloading or recreating textures.",
+      "path": ".agents/skills/forge-find-materials/SKILL.md"
+    },
+    {
+      "name": "forge-create-foliage-pack",
+      "description": "Create reusable foliage variants with material, geometry and performance budgets.",
+      "path": ".agents/skills/forge-create-foliage-pack/SKILL.md"
+    },
+    {
+      "name": "forge-debug-blender",
+      "description": "Diagnose a blocked or failed Blender job without losing saved work.",
+      "path": ".agents/skills/forge-debug-blender/SKILL.md"
+    },
+    {
+      "name": "forge-validate-export",
+      "description": "Validate an existing GLB/Blender export and report appearance approval separately.",
+      "path": ".agents/skills/forge-validate-export/SKILL.md"
+    },
+    {
+      "name": "forge-promote-resource",
+      "description": "Promote an approved asset or repeated successful procedure into reusable knowledge.",
+      "path": ".agents/skills/forge-promote-resource/SKILL.md"
+    },
+    {
+      "name": "forge-integrate-game",
+      "description": "Prepare approved Forge exports for an explicitly selected game project.",
+      "path": ".agents/skills/forge-integrate-game/SKILL.md"
+    }
+  ]
+}

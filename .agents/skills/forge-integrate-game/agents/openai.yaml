@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Integrate Game"
+  short_description: "Use the existing Asset Forge production workflow"
+  default_prompt: "Use $forge-integrate-game for this Asset Forge request."

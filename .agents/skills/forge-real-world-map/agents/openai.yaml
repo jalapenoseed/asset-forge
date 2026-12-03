@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Real World Map"
+  short_description: "Use the existing Asset Forge production workflow"
+  default_prompt: "Use $forge-real-world-map for this Asset Forge request."

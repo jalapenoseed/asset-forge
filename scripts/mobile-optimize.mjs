@@ -1,0 +1,20 @@
+// Derived viewing copy only: source exports are never modified.
+import fs from 'node:fs/promises';
+import {NodeIO} from '@gltf-transform/core';
+import {ALL_EXTENSIONS} from '@gltf-transform/extensions';
+import {dedup,prune,flatten,join,weld,simplify,quantize,compressTexture} from '@gltf-transform/functions';
+import {MeshoptDecoder,MeshoptSimplifier} from 'meshoptimizer';
+import sharp from 'sharp';
+const [source,target]=process.argv.slice(2);
+await Promise.all([MeshoptDecoder.ready,MeshoptSimplifier.ready]);
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
+const doc=await io.read(source);
+const count=()=>doc.getRoot().listMeshes().reduce((n,m)=>n+m.listPrimitives().reduce((v,p)=>v+(p.getIndices()?.getCount()||p.getAttribute('POSITION')?.getCount()||0)/3,0),0);
+await doc.transform(dedup(),flatten(),join(),weld());
+const before=count();
+if(before>180000)await doc.transform(simplify({simplifier:MeshoptSimplifier,ratio:Math.max(.02,180000/before),error:.005}));
+for(const texture of doc.getRoot().listTextures())await compressTexture(texture,{encoder:sharp,resize:[512,512],targetFormat:'webp',quality:80});
+await doc.transform(prune(),dedup(),quantize({quantizePosition:16,quantizeNormal:10,quantizeTexcoord:14}));
+await io.write(target,doc);
+const bytes=(await fs.stat(target)).size;
+console.log(JSON.stringify({bytes,triangles:Math.round(count()),sourceTriangles:Math.round(before),textureLimit:512}));

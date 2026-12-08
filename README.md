@@ -4,6 +4,10 @@ Asset Forge is a local workshop for building and inspecting 3D game assets. Gene
 
 This is the 0.4 core. The 0.5 generator pack is a separate local edition. The core ships with the viewer, worker, map and environment builders, material library, scene workspace and engineering harness. Supply your own reference images, jobs and asset collections. Optional Skydancer integration uses the directory set in `ASSET_FORGE_SKYDANCER_WEB`.
 
+## Downloadable 3D models
+
+The Penny Pusher Wars pack includes 35 textured Tripo models and four solid gameplay discs. Install the pack to browse the pieces under Workspace → Assets → My assets, or open the included four-cabinet showroom. [Preview and download the models](TRIPO_ASSETS.md).
+
 ## Install on another computer
 
 1. Install Node.js 22+ and Blender (4.4 is the tested version).
